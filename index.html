@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>For You</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Put your song in the same folder and name it music.mp3 (or change the src below) -->
+  <audio id="music" src="music.mp3" loop preload="auto"></audio>
+
+  <!-- Browsers only allow sound after a tap/click, so she taps once to start music + animation -->
+  <div id="start">
+    <div class="start-box">
+      <div class="heart">&#10084;</div>
+      <p>A bouquet for you</p>
+      <small>tap to open</small>
+    </div>
+  </div>
+
+  <!-- three.js r128 (needs internet). Download it and change the src if you want to work offline. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="script.js"></script>
+  <script>
+    const start = document.getElementById('start');
+    const music = document.getElementById('music');
+    start.addEventListener('click', () => {
+      music.volume = 0.8;                       // 0 to 1
+      music.play().catch(() => {});             // ignore if the file is missing
+      window.dispatchEvent(new Event('bouquet-start'));   // restarts the intro in sync with the music
+      start.classList.add('hide');
+      setTimeout(() => start.remove(), 900);
+    });
+  </script>
+</body>
+</html>
